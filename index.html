@@ -1,93 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Google Fonts -->
+    <title>TEREN.DEV — Створення сучасних сайтів</title>
+    <meta name="description" content="TEREN.DEV — веброзробка, адаптивна верстка та сучасний дизайн. Портфоліо frontend-розробника.">
+    <meta name="theme-color" content="#0d0d10">
+
+    <meta property="og:title" content="TEREN.DEV — Веброзробка">
+    <meta property="og:description" content="Продуманий дизайн. Чистий код. Сучасні вебрішення.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Шрифты и иконки -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <title>TEREN.DEV — Створення сучасних сайтів</title>
-
-<meta name="description" content="TEREN.DEV — веброзробка, адаптивна верстка та сучасний дизайн. Портфоліо frontend-розробника.">
-
-<meta name="theme-color" content="#0d0d10">
-
-<meta property="og:title" content="TEREN.DEV — Веброзробка">
-
-<meta property="og:description" content="Продуманий дизайн. Чистий код. Сучасні вебрішення.">
-
-<meta property="og:type" content="website">
-
-<meta property="og:locale" content="uk_UA">
-
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+    <!-- Основные стили загружаются последними; версия обновляет кеш -->
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
-
     <!-- Навигация -->
-    <header class="navbar">
+    <header class="navbar" id="home">
+        <a href="#home" class="logo">TEREN<span>.DEV</span></a>
 
-        <a href="#" class="logo">
-            TEREN<span>.DEV</span>
-        </a>
-
-        <nav class="navigation">
-
-<div class="developer-icon">
-    &lt;/&gt;
-</div>
-
+        <nav class="navigation" aria-label="Основна навігація">
             <a href="#about">Про мене</a>
-
             <a href="#projects">Проєкти</a>
-
             <a href="#skills">Навички</a>
-
-            <a href="#contacts" class="nav-contact">
-                Контакти ↗
-            </a>
-
+            <a href="#contacts" class="nav-contact">Контакти ↗</a>
         </nav>
-
     </header>
-
 
     <!-- Основная сетка -->
     <main class="bento-grid">
-
         <!-- Главная карточка -->
         <section class="bento-card hero">
-
-            <span class="label">
-                FRONTEND-РОЗРОБНИК
-            </span>
+            <span class="label">FRONTEND-РОЗРОБНИК</span>
 
             <h1>
                 Створюю сайти для
                 <span>сучасного бізнесу.</span>
             </h1>
 
-            <p>
-                Продуманий дизайн. Чистий код.
-                Сучасні вебрішення.
-            </p>
-
+            <p>Продуманий дизайн. Чистий код. Сучасні вебрішення.</p>
         </section>
-
 
         <!-- Обо мне -->
         <section class="bento-card about" id="about">
+            <div class="developer-icon" aria-hidden="true">&lt;/&gt;</div>
 
             <h2>Про мене</h2>
 
@@ -97,162 +64,121 @@
                 поєднуючи мінімалістичний дизайн
                 і функціональність.
             </p>
-
         </section>
 
+        <!-- Проекты -->
+        <section class="bento-card project" id="projects">
+            <div class="project-image">
+                <img src="images/vanil.jpg"
+                     alt="Дизайн сайту кафе Ваніль"
+                     loading="lazy">
+            </div>
 
-<!-- Мої проєкти -->
-<section class="bento-card project" id="projects">
+            <div class="project-info">
+                <div>
+                    <h2>Кафе «Ваніль»</h2>
+                    <p>Адаптивний сайт кав'ярні</p>
+                    <p>Навчальний проєкт</p>
+                </div>
 
-    <div class="project-image">
-        <img src="images/vanil.jpg"
-             alt="Дизайн сайту кафе Ваніль"
-             loading="lazy">
-    </div>
+                <a href="https://teren12390.github.io/vanil-website/"
+                   class="project-link"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Переглянути проєкт Ваніль">↗</a>
+            </div>
 
-    <div class="project-info">
+            <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+        </section>
 
-        <div>
-            <h2>Кафе «Ваніль»</h2>
-            <p>Адаптивний сайт кав'ярні</p>
-            <p>Навчальний проєкт</p>
-        </div>
+        <!-- Технологии -->
+        <section class="bento-card skills" id="skills">
+            <h2>Технології</h2>
 
-        <a href="https://teren12390.github.io/vanil-website/"
-           class="project-link"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Переглянути проєкт Ваніль">
-            ↗
-        </a>
+            <div class="skills-list">
+                <div class="skill">
+                    <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+                    HTML5
+                </div>
 
-    </div>
+                <div class="skill">
+                    <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+                    CSS3
+                </div>
 
-    <div class="project-tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-    </div>
+                <div class="skill">
+                    <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+                    JavaScript
+                </div>
 
-</section>
+                <div class="skill">
+                    <i class="devicon-git-plain colored" aria-hidden="true"></i>
+                    Git
+                </div>
 
-<!-- Технології -->
+                <div class="skill">
+                    <i class="devicon-github-original" aria-hidden="true"></i>
+                    GitHub
+                </div>
+            </div>
+        </section>
 
-<section class="bento-card skills" id="skills">
+        <!-- Услуги -->
+        <section class="bento-card services" id="services">
+            <h2>Послуги</h2>
 
-    <h2>Технології</h2>
+            <div class="services-list">
+                <div class="service">
+                    <h3>Лендинги</h3>
+                    <p>Односторінкові сайти для бізнесу.</p>
+                </div>
 
-    <div class="skills-list">
+                <div class="service">
+                    <h3>Корпоративні сайти</h3>
+                    <p>Багатосторінкові сайти для компаній.</p>
+                </div>
 
-        <div class="skill">
-            <i class="devicon-html5-plain colored"></i>
-            HTML5
-        </div>
+                <div class="service">
+                    <h3>Адаптивна верстка</h3>
+                    <p>Зручне відображення на різних пристроях.</p>
+                </div>
+            </div>
+        </section>
 
-        <div class="skill">
-            <i class="devicon-css3-plain colored"></i>
-            CSS3
-        </div>
+        <!-- Контакты -->
+        <section class="bento-card contacts" id="contacts">
+            <h2>Обговорімо ваш проєкт.</h2>
+            <p>Оберіть зручний спосіб зв'язку.</p>
 
-        <div class="skill">
-            <i class="devicon-javascript-plain colored"></i>
-            JavaScript
-        </div>
+            <div class="social-links">
+                <a href="https://t.me/terendevelop"
+                   class="social-link telegram"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>Telegram</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
 
-        <div class="skill">
-            <i class="devicon-git-plain colored"></i>
-            Git
-        </div>
-
-        <div class="skill">
-            <i class="devicon-github-original"></i>
-            GitHub
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Послуги -->
-<section class="bento-card services" id="services">
-
-    <h2>Послуги</h2>
-
-    <div class="services-list">
-
-        <div class="service">
-            <h3>Лендинги</h3>
-            <p>Односторінкові сайти для бізнесу.</p>
-        </div>
-
-        <div class="service">
-            <h3>Корпоративні сайти</h3>
-            <p>Багатосторінкові сайти для компаній.</p>
-        </div>
-
-        <div class="service">
-            <h3>Адаптивна верстка</h3>
-            <p>Зручне відображення на різних пристроях.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Контакти -->
-
-<section class="bento-card contacts" id="contacts">
-
-    <h2>Обговорімо ваш проєкт.</h2>
-
-    <p>Оберіть зручний спосіб зв'язку.</p>
-
-    <div class="social-links">
-
-        <a href="https://t.me/terendevelop"
-           class="social-link telegram"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <span>Telegram</span>
-            <span>↗</span>
-
-        </a>
-
-        <a href="https://instagram.com/teren.dev"
-           class="social-link instagram"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <span>Instagram</span>
-            <span>↗</span>
-
-        </a>
-
-
-    </div>
-
-</section>
-
-
-</section>
-
-
+                <a href="https://instagram.com/teren.dev"
+                   class="social-link instagram"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <span>Instagram</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
     </main>
 
-<footer class="footer">
+    <footer class="footer">
+        <a href="#home" class="logo">TEREN<span>.DEV</span></a>
+        <p>© 2026 TEREN.DEV</p>
+    </footer>
 
-    <a href="#" class="logo">
-        TEREN<span>.DEV</span>
-    </a>
-
-    <p>© 2026 TEREN.DEV</p>
-
-</footer>
-
-    <!-- JavaScript -->
     <script src="script.js"></script>
-
 </body>
 </html>
