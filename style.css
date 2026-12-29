@@ -1,0 +1,614 @@
+/* ==========================================
+   TEREN.DEV — Bento Grid
+   01. Цветовая палитра и свечение
+========================================== */
+
+:root {
+    --bg-color: #0d0d10;
+    --card-color: #19191e;
+    --accent-color: #b99aff;
+    --text-color: #ffffff;
+    --secondary-color: #a1a1aa;
+    --border-color: #2b2b32;
+
+    --glow-rgb: 185, 154, 255;
+    --glow-strength: 0.35;
+    --card-surface: rgba(25, 25, 30, 0.9);
+}
+
+/* 02. Основные настройки */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px;
+
+    /* Постоянное свечение фона */
+    background:
+        radial-gradient(
+            ellipse 720px 520px at 15% 0%,
+            rgba(var(--glow-rgb), var(--glow-strength)),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 630px 520px at 100% 520px,
+            rgba(var(--glow-rgb), 0.19),
+            transparent 75%
+        ),
+        var(--bg-color);
+
+    background-repeat: no-repeat;
+    color: var(--text-color);
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Manrope', 'Inter', Arial, sans-serif;
+}
+
+h2 {
+    margin: 0 0 20px;
+    font-size: 28px;
+    letter-spacing: -0.8px;
+}
+
+p {
+    color: var(--secondary-color);
+    line-height: 1.7;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 5px;
+}
+
+/* 03. Навигация */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+}
+
+.logo {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--accent-color);
+    text-shadow: 0 0 20px rgba(var(--glow-rgb), 0.45);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    color: var(--secondary-color);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--accent-color);
+}
+
+.navigation .nav-contact {
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    border-radius: 10px;
+    padding: 12px 18px;
+}
+
+.navigation .nav-contact:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 22px rgba(var(--glow-rgb), 0.35);
+}
+
+/* 04. Bento Grid */
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.bento-card {
+    min-width: 0;
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.13);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.bento-card:focus-within {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 25px rgba(var(--glow-rgb), 0.18);
+}
+
+@media (hover: hover) {
+    .bento-card:hover {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 32px rgba(var(--glow-rgb), 0.22);
+        transform: translateY(-3px);
+    }
+}
+
+/* 05. Главная карточка */
+
+.hero {
+    grid-column: span 2;
+    padding: clamp(25px, 4vw, 48px);
+
+    /* Дополнительное свечение внутри карточки */
+    background:
+        radial-gradient(
+            ellipse 520px 380px at 100% 0%,
+            rgba(var(--glow-rgb), 0.29),
+            transparent 80%
+        ),
+        var(--card-color);
+
+    border-color: rgba(var(--glow-rgb), 0.32);
+}
+
+.hero h1 {
+    margin: 22px 0;
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -3px;
+    overflow-wrap: break-word;
+}
+
+.hero h1 span {
+    color: var(--accent-color);
+    text-shadow: 0 0 32px rgba(var(--glow-rgb), 0.24);
+}
+
+.label {
+    color: var(--accent-color);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero p, .about p {
+    margin-bottom: 0;
+}
+
+.about {
+    background:
+        radial-gradient(
+            ellipse 280px 240px at 100% 0%,
+            rgba(var(--glow-rgb), 0.10),
+            transparent 78%
+        ),
+        var(--card-surface);
+}
+
+/* 06. Карточка проекта */
+
+.project {
+    grid-column: span 2;
+    padding: 20px;
+}
+
+.project-image {
+    overflow: hidden;
+    border-radius: 15px;
+    background-color: var(--bg-color);
+}
+
+.project-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.project:hover .project-image img {
+    transform: scale(1.04);
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.project-info > div {
+    min-width: 0;
+}
+
+.project-info h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.project-info p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.project-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    text-decoration: none;
+    border-radius: 50%;
+    font-size: 25px;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+.project-link:hover {
+    transform: rotate(-12deg);
+    background-color: white;
+    box-shadow: 0 0 22px rgba(var(--glow-rgb), 0.45);
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.project-tags span {
+    border: 1px solid var(--border-color);
+    color: var(--secondary-color);
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 12px;
+}
+
+/* 07. Технології */
+
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background-color: #24242b;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: transform 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+.skill:hover {
+    transform: translateX(4px);
+    background-color: #303039;
+    border-color: rgba(var(--glow-rgb), 0.35);
+}
+
+.skill-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.html {
+    background-color: #e34f26;
+    color: #151515;
+}
+
+.css {
+    background-color: #379ad6;
+    color: #111111;
+}
+
+.js {
+    background-color: #f7df1e;
+    color: #000000;
+}
+
+.git {
+    background-color: #f05032;
+    color: #151515;
+}
+
+.github {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* 08. Послуги */
+
+.services {
+    grid-column: span 2;
+}
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.service {
+    padding: 20px;
+    background-color: #24242b;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.service:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.12);
+    transform: translateX(4px);
+}
+
+.service h3 {
+    margin: 0 0 10px;
+    color: var(--accent-color);
+}
+
+.service p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* 09. Контакти */
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #d6c0ff,
+        #a98aef
+    );
+
+    border-color: #d6c0ff;
+    color: var(--bg-color);
+    box-shadow: 0 0 34px rgba(var(--glow-rgb), 0.17);
+}
+
+.contacts h2 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.contacts p {
+    color: #302440;
+}
+
+.contact-note {
+    font-size: 13px;
+}
+
+/* 10. Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 25px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* 11. Адаптивная верстка */
+
+@media (max-width: 950px) and (min-width: 769px) {
+    .bento-card {
+        padding: 25px;
+    }
+
+    .project {
+        padding: 16px;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .contacts h2 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        margin-bottom: 20px;
+    }
+
+    .navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .bento-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .hero, .project, .services {
+        grid-column: span 1;
+    }
+
+    .bento-card {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 8vw, 54px);
+        letter-spacing: -1.5px;
+    }
+
+    .project {
+        padding: 15px;
+    }
+
+    .project-info h2 {
+        font-size: 24px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* 12. Доступность: системное уменьшение движения */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .bento-card:hover, .skill:hover, .service:hover,
+    .project:hover .project-image img, .project-link:hover {
+        transform: none;
+    }
+}
+
+/* Анимация появления */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}.bento-card {
+    animation: fadeUp 0.7s backwards;
+}
+
+.bento-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.bento-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.bento-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.bento-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.bento-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.bento-card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+.navbar {
+    animation: fadeUp 0.6s backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+    .bento-card,
+    .navbar {
+        animation: none;
+    }
+}
+.skill i {
+    font-size: 32px;
+    width: 40px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.skill {
+    padding: 15px;
+    border: 1px solid transparent;
+}
+
+.skill:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(185, 154, 255, 0.15);
+}
+.developer-icon {
+    display: grid;
+    place-items: center;
+    width: 85px;
+    height: 85px;
+
+    background-color: rgba(185, 154, 255, 0.08);
+    border: 1px solid rgba(185, 154, 255, 0.3);
+    border-radius: 22px;
+
+    color: var(--accent-color);
+    font-size: 36px;
+    font-weight: 800;
+
+    box-shadow: 0 0 30px rgba(185, 154, 255, 0.15);
+    margin-bottom: 20px;
+}
