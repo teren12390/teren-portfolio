@@ -612,3 +612,55 @@ a:focus-visible {
     box-shadow: 0 0 30px rgba(185, 154, 255, 0.15);
     margin-bottom: 20px;
 }
+
+/* Социальные сети */
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.social-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #19191e;
+    color: #ffffff;
+
+    padding: 16px 20px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.social-link span:last-child {
+    color: #b99aff;
+    font-size: 21px;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+}
+
+.telegram:hover {
+    border-color: #229ED9;
+    box-shadow: 0 0 20px #229ed955;
+}
+
+.instagram:hover {
+    border-color: #E1306C;
+    box-shadow: 0 0 20px #e1306c55;
+}
+
+.viber:hover {
+    border-color: #7360F2;
+    box-shadow: 0 0 20px #7360f255;
+}
