@@ -668,3 +668,43 @@ a:focus-visible {
         transform: none;
     }
 }
+/* Проєкт OBSIDIAN */
+
+.project-obsidian {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.project-obsidian .project-info {
+    margin-top: 0;
+}
+
+.project-details {
+    padding: 15px;
+    min-width: 0;
+}
+
+.project-obsidian .project-image img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* Адаптивность */
+
+@media (max-width: 768px) {
+
+    .project-obsidian {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-details {
+        padding: 5px;
+    }
+
+}
