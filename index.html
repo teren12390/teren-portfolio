@@ -15,7 +15,8 @@
     <meta property="og:locale" content="uk_UA">
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="lead-form.css?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -353,6 +354,76 @@
 
         </section>
 
+<section class="bento-card lead-section" id="request">
+
+    <div class="lead-info">
+        <span class="label">НОВИЙ ПРОЄКТ</span>
+
+        <h2>Давайте створимо щось <span>особливе.</span></h2>
+
+        <p>
+            Розкажіть про вашу ідею та завдання.
+            Обговоримо майбутній сайт і його функціональність.
+        </p>
+    </div>
+
+    <form class="lead-form" id="leadForm"
+          method="post"
+          action="https://teren-leads.bonto.page/api/leads">
+
+        <label for="clientName">Ваше ім'я</label>
+
+        <input type="text"
+               id="clientName"
+               name="name"
+               placeholder="Олександр"
+               minlength="2"
+               maxlength="80"
+               required>
+
+        <label for="clientPhone">Номер телефону</label>
+
+        <input type="tel"
+               id="clientPhone"
+               name="phone"
+               placeholder="+380..."
+               maxlength="25"
+               autocomplete="tel"
+               required>
+
+        <label for="clientMessage">Розкажіть про проєкт</label>
+
+        <textarea id="clientMessage"
+                  name="message"
+                  placeholder="Який сайт ви бажаєте створити?"
+                  minlength="10"
+                  maxlength="1200"
+                  required></textarea>
+
+        <div class="lead-trap" aria-hidden="true">
+            <input type="text" name="website"
+                   tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="lead-consent">
+            <input type="checkbox" name="consent" required>
+
+            <span>
+                Погоджуюся на передавання моїх контактних
+                даних через Telegram для обговорення заявки.
+            </span>
+        </label>
+
+        <button type="submit" class="lead-button" disabled>
+            Надіслати заявку ↗
+        </button>
+
+        <p id="leadStatus" role="status" aria-live="polite"></p>
+
+    </form>
+
+</section>
+
     </main>
 
 
@@ -369,6 +440,9 @@
     </footer>
 
     <script src="script.js"></script>
+
+    <script src="script.js"></script>
+<script src="lead-form.js?v=1"></script>
 
 </body>
 </html>

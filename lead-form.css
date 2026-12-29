@@ -1,0 +1,155 @@
+.lead-section {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    padding: 40px;
+    scroll-margin-top: 100px;
+    background: linear-gradient(
+        135deg, #19191e, #211c2e
+    );
+}
+
+.lead-info h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.lead-info h2 span {
+    color: #b99aff;
+}
+
+.lead-info p {
+    color: #a8a8b3;
+    line-height: 1.7;
+    max-width: 400px;
+}
+
+.lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.lead-form label {
+    color: #dedee5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lead-form input:not([type="checkbox"]),
+.lead-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+    background: #101014;
+    border: 1px solid #33333d;
+    border-radius: 12px;
+    color: #ffffff;
+    font: inherit;
+    transition: border-color 0.25s;
+}
+
+.lead-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.lead-form input:focus,
+.lead-form textarea:focus {
+    outline: 2px solid #b99aff;
+    outline-offset: 2px;
+    border-color: #b99aff;
+}
+
+.lead-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.lead-consent input {
+    accent-color: #b99aff;
+    margin-top: 4px;
+}
+
+.lead-consent span {
+    font-size: 12px;
+    color: #a8a8b3;
+}
+
+.lead-trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.lead-button,
+.lead-cta {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #b99aff;
+    color: #101014;
+    padding: 17px 24px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.lead-button:hover:not(:disabled),
+.lead-cta:hover {
+    background: #d2bfff;
+    transform: translateY(-2px);
+}
+
+.lead-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lead-cta {
+    margin-top: 24px;
+    align-self: flex-start;
+}
+
+#leadStatus {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+#leadStatus.success {
+    color: #78e6ad;
+}
+
+#leadStatus.error {
+    color: #ff8585;
+}
+
+#leadStatus.loading {
+    color: #b99aff;
+}
+
+@media (max-width: 768px) {
+    .lead-section {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 28px;
+    }
+
+    .lead-info h2 {
+        font-size: 32px;
+    }
+}
