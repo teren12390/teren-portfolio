@@ -79,6 +79,7 @@ a:focus-visible {
     gap: 20px;
     max-width: 1200px;
     margin: 0 auto 30px;
+    animation: fadeUp 0.6s backwards;
 }
 
 .logo {
@@ -144,6 +145,7 @@ a:focus-visible {
     padding: 35px;
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.13);
     transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    animation: fadeUp 0.7s backwards;
 }
 
 .bento-card:focus-within {
@@ -210,6 +212,21 @@ a:focus-visible {
             transparent 78%
         ),
         var(--card-surface);
+}
+
+.developer-icon {
+    display: grid;
+    place-items: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 20px;
+    background-color: rgba(var(--glow-rgb), 0.08);
+    border: 1px solid rgba(var(--glow-rgb), 0.3);
+    border-radius: 22px;
+    color: var(--accent-color);
+    font-size: 36px;
+    font-weight: 800;
+    box-shadow: 0 0 30px rgba(var(--glow-rgb), 0.15);
 }
 
 /* 06. Карточка проекта */
@@ -307,7 +324,7 @@ a:focus-visible {
     display: flex;
     align-items: center;
     gap: 15px;
-    padding: 12px;
+    padding: 15px;
     background-color: #24242b;
     border: 1px solid transparent;
     border-radius: 12px;
@@ -318,9 +335,19 @@ a:focus-visible {
 .skill:hover {
     transform: translateX(4px);
     background-color: #303039;
-    border-color: rgba(var(--glow-rgb), 0.35);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(var(--glow-rgb), 0.15);
 }
 
+/* Devicon */
+.skill i {
+    font-size: 32px;
+    width: 40px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* Запасное оформление текстовых значков */
 .skill-icon {
     display: grid;
     place-items: center;
@@ -396,7 +423,7 @@ a:focus-visible {
 
 /* 09. Контакти */
 
-.contacts {
+:is(.contacts, #contacts) {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -412,19 +439,91 @@ a:focus-visible {
     box-shadow: 0 0 34px rgba(var(--glow-rgb), 0.17);
 }
 
-.contacts h2 {
+:is(.contacts, #contacts) h2 {
     margin: 0 0 10px;
     font-size: clamp(28px, 3vw, 36px);
     line-height: 1.2;
     overflow-wrap: break-word;
 }
 
-.contacts p {
+:is(.contacts, #contacts) p {
     color: #302440;
 }
 
 .contact-note {
     font-size: 13px;
+}
+
+/* Кнопки контактов (Telegram и Instagram)
+   Оформление работает и без класса social-link, если ссылки
+   расположены внутри секции .contacts или #contacts. */
+
+:is(.contacts, #contacts) .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+:is(.contacts, #contacts) a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    padding: 16px 20px;
+
+    background-color: var(--card-color);
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+:is(.contacts, #contacts) .social-links a {
+    margin-top: 0;
+}
+
+:is(.contacts, #contacts) a:visited {
+    color: #ffffff;
+}
+
+:is(.contacts, #contacts) a span + span {
+    flex-shrink: 0;
+    color: var(--accent-color);
+    font-size: 21px;
+}
+
+:is(.contacts, #contacts) a:focus-visible {
+    outline: 2px solid var(--bg-color);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    :is(.contacts, #contacts) a:hover {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 20px rgba(var(--glow-rgb), 0.25);
+        transform: translateY(-3px);
+    }
+
+    :is(.contacts, #contacts) a:is(.telegram, [href*="t.me/" i], [href*="telegram.me/" i]):hover {
+        border-color: #229ed9;
+        box-shadow: 0 0 20px rgba(34, 158, 217, 0.35);
+    }
+
+    :is(.contacts, #contacts) a:is(.instagram, [href*="instagram.com/" i]):hover {
+        border-color: #e1306c;
+        box-shadow: 0 0 20px rgba(225, 48, 108, 0.35);
+    }
 }
 
 /* 10. Footer */
@@ -460,7 +559,7 @@ a:focus-visible {
         gap: 20px;
     }
 
-    .contacts h2 {
+    :is(.contacts, #contacts) h2 {
         font-size: 28px;
     }
 }
@@ -513,25 +612,7 @@ a:focus-visible {
     }
 }
 
-/* 12. Доступность: системное уменьшение движения */
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-    }
-
-    .bento-card:hover, .skill:hover, .service:hover,
-    .project:hover .project-image img, .project-link:hover {
-        transform: none;
-    }
-}
-
-/* Анимация появления */
+/* 12. Анимация появления */
 
 @keyframes fadeUp {
     from {
@@ -543,8 +624,6 @@ a:focus-visible {
         opacity: 1;
         transform: translateY(0);
     }
-}.bento-card {
-    animation: fadeUp 0.7s backwards;
 }
 
 .bento-card:nth-child(1) {
@@ -570,141 +649,22 @@ a:focus-visible {
 .bento-card:nth-child(6) {
     animation-delay: 0.6s;
 }
-.navbar {
-    animation: fadeUp 0.6s backwards;
-}
+
+/* 13. Доступность: системное уменьшение движения */
+
 @media (prefers-reduced-motion: reduce) {
-    .bento-card,
-    .navbar {
-        animation: none;
+    html {
+        scroll-behavior: auto;
     }
-}
-.skill i {
-    font-size: 32px;
-    width: 40px;
-    flex-shrink: 0;
-    text-align: center;
-}
 
-.skill {
-    padding: 15px;
-    border: 1px solid transparent;
-}
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
 
-.skill:hover {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 15px rgba(185, 154, 255, 0.15);
-}
-.developer-icon {
-    display: grid;
-    place-items: center;
-    width: 85px;
-    height: 85px;
-
-    background-color: rgba(185, 154, 255, 0.08);
-    border: 1px solid rgba(185, 154, 255, 0.3);
-    border-radius: 22px;
-
-    color: var(--accent-color);
-    font-size: 36px;
-    font-weight: 800;
-
-    box-shadow: 0 0 30px rgba(185, 154, 255, 0.15);
-    margin-bottom: 20px;
-}
-
-/* Социальные сети */
-
-.social-links {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.social-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background-color: #19191e;
-    color: #ffffff;
-
-    padding: 16px 20px;
-    border: 1px solid transparent;
-    border-radius: 12px;
-
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-
-    transition: 0.3s;
-}
-
-.social-link span:last-child {
-    color: #b99aff;
-    font-size: 21px;
-}
-
-.social-link:hover {
-    transform: translateY(-3px);
-}
-
-.telegram:hover {
-    border-color: #229ED9;
-    box-shadow: 0 0 20px #229ed955;
-}
-
-.instagram:hover {
-    border-color: #E1306C;
-    box-shadow: 0 0 20px #e1306c55;
-}
-
-.viber:hover {
-    border-color: #7360F2;
-    box-shadow: 0 0 20px #7360f255;
-}
-
-/* Контакты TEREN.DEV */
-
-.contacts .social-links {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.contacts .social-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-
-    background-color: #19191e;
-    color: #ffffff;
-    border: 1px solid transparent;
-    border-radius: 12px;
-
-    padding: 16px 20px;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.contacts .social-link span:last-child {
-    color: #b99aff;
-    font-size: 21px;
-}
-
-.contacts .telegram:hover {
-    border-color: #229ed9;
-    box-shadow: 0 0 20px #229ed955;
-    transform: translateY(-3px);
-}
-
-.contacts .instagram:hover {
-    border-color: #e1306c;
-    box-shadow: 0 0 20px #e1306c55;
-    transform: translateY(-3px);
+    .bento-card:hover, .skill:hover, .service:hover,
+    .project:hover .project-image img, .project-link:hover,
+    :is(.contacts, #contacts) a:hover {
+        transform: none;
+    }
 }
